@@ -5,126 +5,326 @@ const VARIANTS = {
   magic: {
     tag: "MAGIC",
     items: [
-      { id: "i", badge: "I", title: "Thanatos", subtitle: "Resists most elements, uses Dark skills", rank: 1,
-	panelTitle: "How to Fuse?",
-	
-	 rows: [
-     	{ index: "01", title: "General Education", status: "Complete" },
-     	{ index: "02", title: "Computer Science Core", status: "In Progress" },
-      	{ index: "03", title: "Elective Track", status: "Queued" },
-      	{ index: "04", title: "Capstone Prep", status: "Pending" },
-    ],
-    	bullets: [
-     	 "- Maintain progress across required classes and supporting work.",
-      	"- Track portfolio-ready projects tied to coursework and labs.",
-      	"- Keep materials prepared for internships, research, and review.",
-    ],
- },
-      { id: "ii", badge: "II", title: "Lucifer", subtitle: "No weaknesses, learns top-tier elemental skills", rank: 2,
-	panelTitle: "How to Fuse?",
-	
-	 rows: [
-     	{ index: "01", title: "General Education", status: "Complete" },
-     	{ index: "02", title: "Computer Science Core", status: "In Progress" },
-      	{ index: "03", title: "Elective Track", status: "Queued" },
-      	{ index: "04", title: "Capstone Prep", status: "Pending" },
-    ],
-    	bullets: [
-     	 "- Maintain progress across required classes and supporting work.",
-      	"- Track portfolio-ready projects tied to coursework and labs.",
-      	"- Keep materials prepared for internships, research, and review.",
-    ],
- },
-      { id: "iii", badge: "III", title: "Alice", subtitle: "Clears shadows fast, saves time in Tartarus", rank: 3 },
-      { id: "iv", badge: "IV", title: "Norn", subtitle: "Provides support, focuses on Wind skills", rank: 4 },
+      {
+        id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3,
+        panelTitle: "EDUCATION LOG",
+        rows: [
+          { index: "01", title: "General Education", status: "Complete" },
+          { index: "02", title: "Computer Science Core", status: "In Progress" },
+          { index: "03", title: "Elective Track", status: "Queued" },
+          { index: "04", title: "Capstone Prep", status: "Pending" },
+        ],
+        bullets: [
+          "- Maintain progress across required classes and supporting work.",
+          "- Track portfolio-ready projects tied to coursework and labs.",
+          "- Keep materials prepared for internships, research, and review.",
+        ],
+      },
+      {
+        id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4,
+        panelTitle: "SKILLS LOG",
+        rows: [
+          { index: "01", title: "JavaScript", status: "Advanced" },
+          { index: "02", title: "React", status: "Intermediate" },
+          { index: "03", title: "UI Design", status: "Intermediate" },
+          { index: "04", title: "Git / GitHub", status: "Beginner" },
+        ],
+        bullets: [
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+        ],
+      },
+      {
+        id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5,
+        panelTitle: "PROJECTS LOG",
+        rows: [
+          { index: "01", title: "Project One", status: "Complete" },
+          { index: "02", title: "Project Two", status: "In Progress" },
+          { index: "03", title: "Project Three", status: "Queued" },
+          { index: "04", title: "Project Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+        ],
+      },
+      {
+        id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2,
+        panelTitle: "EXPERIENCE LOG",
+        rows: [
+          { index: "01", title: "Role One", status: "Complete" },
+          { index: "02", title: "Role Two", status: "In Progress" },
+          { index: "03", title: "Role Three", status: "Queued" },
+          { index: "04", title: "Role Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+        ],
+      },
     ],
   },
   physical: {
     tag: "PHYSICAL",
-    panelNumber: "02",
-    panelTitle: "PHYSICAL LOG",
     items: [
-      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
-      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
-      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
-      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
-    ],
-    rows: [
-      { index: "01", title: "General Education", status: "Complete" },
-      { index: "02", title: "Computer Science Core", status: "In Progress" },
-      { index: "03", title: "Elective Track", status: "Queued" },
-      { index: "04", title: "Capstone Prep", status: "Pending" },
-    ],
-    bullets: [
-      "- Replace this text with your own details.",
-      "- Replace this text with your own details.",
-      "- Replace this text with your own details.",
+      {
+        id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3,
+        panelTitle: "EDUCATION LOG",
+        rows: [
+          { index: "01", title: "General Education", status: "Complete" },
+          { index: "02", title: "Computer Science Core", status: "In Progress" },
+          { index: "03", title: "Elective Track", status: "Queued" },
+          { index: "04", title: "Capstone Prep", status: "Pending" },
+        ],
+        bullets: [
+          "- Maintain progress across required classes and supporting work.",
+          "- Track portfolio-ready projects tied to coursework and labs.",
+          "- Keep materials prepared for internships, research, and review.",
+        ],
+      },
+      {
+        id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4,
+        panelTitle: "SKILLS LOG",
+        rows: [
+          { index: "01", title: "JavaScript", status: "Advanced" },
+          { index: "02", title: "React", status: "Intermediate" },
+          { index: "03", title: "UI Design", status: "Intermediate" },
+          { index: "04", title: "Git / GitHub", status: "Beginner" },
+        ],
+        bullets: [
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+        ],
+      },
+      {
+        id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5,
+        panelTitle: "PROJECTS LOG",
+        rows: [
+          { index: "01", title: "Project One", status: "Complete" },
+          { index: "02", title: "Project Two", status: "In Progress" },
+          { index: "03", title: "Project Three", status: "Queued" },
+          { index: "04", title: "Project Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+        ],
+      },
+      {
+        id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2,
+        panelTitle: "EXPERIENCE LOG",
+        rows: [
+          { index: "01", title: "Role One", status: "Complete" },
+          { index: "02", title: "Role Two", status: "In Progress" },
+          { index: "03", title: "Role Three", status: "Queued" },
+          { index: "04", title: "Role Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+        ],
+      },
     ],
   },
   support: {
     tag: "SUPPORT",
-    panelNumber: "03",
-    panelTitle: "SUPPORT LOG",
     items: [
-      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
-      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
-      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
-      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
-    ],
-    rows: [
-      { index: "01", title: "General Education", status: "Complete" },
-      { index: "02", title: "Computer Science Core", status: "In Progress" },
-      { index: "03", title: "Elective Track", status: "Queued" },
-      { index: "04", title: "Capstone Prep", status: "Pending" },
-    ],
-    bullets: [
-      "- Replace this text with your own details.",
-      "- Replace this text with your own details.",
-      "- Replace this text with your own details.",
+      {
+        id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3,
+        panelTitle: "EDUCATION LOG",
+        rows: [
+          { index: "01", title: "General Education", status: "Complete" },
+          { index: "02", title: "Computer Science Core", status: "In Progress" },
+          { index: "03", title: "Elective Track", status: "Queued" },
+          { index: "04", title: "Capstone Prep", status: "Pending" },
+        ],
+        bullets: [
+          "- Maintain progress across required classes and supporting work.",
+          "- Track portfolio-ready projects tied to coursework and labs.",
+          "- Keep materials prepared for internships, research, and review.",
+        ],
+      },
+      {
+        id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4,
+        panelTitle: "SKILLS LOG",
+        rows: [
+          { index: "01", title: "JavaScript", status: "Advanced" },
+          { index: "02", title: "React", status: "Intermediate" },
+          { index: "03", title: "UI Design", status: "Intermediate" },
+          { index: "04", title: "Git / GitHub", status: "Beginner" },
+        ],
+        bullets: [
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+        ],
+      },
+      {
+        id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5,
+        panelTitle: "PROJECTS LOG",
+        rows: [
+          { index: "01", title: "Project One", status: "Complete" },
+          { index: "02", title: "Project Two", status: "In Progress" },
+          { index: "03", title: "Project Three", status: "Queued" },
+          { index: "04", title: "Project Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+        ],
+      },
+      {
+        id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2,
+        panelTitle: "EXPERIENCE LOG",
+        rows: [
+          { index: "01", title: "Role One", status: "Complete" },
+          { index: "02", title: "Role Two", status: "In Progress" },
+          { index: "03", title: "Role Three", status: "Queued" },
+          { index: "04", title: "Role Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+        ],
+      },
     ],
   },
   overall: {
     tag: "OVERALL",
-    panelNumber: "04",
-    panelTitle: "OVERALL LOG",
     items: [
-      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
-      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
-      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
-      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
-    ],
-    rows: [
-      { index: "01", title: "General Education", status: "Complete" },
-      { index: "02", title: "Computer Science Core", status: "In Progress" },
-      { index: "03", title: "Elective Track", status: "Queued" },
-      { index: "04", title: "Capstone Prep", status: "Pending" },
-    ],
-    bullets: [
-      "- Replace this text with your own details.",
-      "- Replace this text with your own details.",
-      "- Replace this text with your own details.",
+      {
+        id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3,
+        panelTitle: "EDUCATION LOG",
+        rows: [
+          { index: "01", title: "General Education", status: "Complete" },
+          { index: "02", title: "Computer Science Core", status: "In Progress" },
+          { index: "03", title: "Elective Track", status: "Queued" },
+          { index: "04", title: "Capstone Prep", status: "Pending" },
+        ],
+        bullets: [
+          "- Maintain progress across required classes and supporting work.",
+          "- Track portfolio-ready projects tied to coursework and labs.",
+          "- Keep materials prepared for internships, research, and review.",
+        ],
+      },
+      {
+        id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4,
+        panelTitle: "SKILLS LOG",
+        rows: [
+          { index: "01", title: "JavaScript", status: "Advanced" },
+          { index: "02", title: "React", status: "Intermediate" },
+          { index: "03", title: "UI Design", status: "Intermediate" },
+          { index: "04", title: "Git / GitHub", status: "Beginner" },
+        ],
+        bullets: [
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+        ],
+      },
+      {
+        id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5,
+        panelTitle: "PROJECTS LOG",
+        rows: [
+          { index: "01", title: "Project One", status: "Complete" },
+          { index: "02", title: "Project Two", status: "In Progress" },
+          { index: "03", title: "Project Three", status: "Queued" },
+          { index: "04", title: "Project Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+        ],
+      },
+      {
+        id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2,
+        panelTitle: "EXPERIENCE LOG",
+        rows: [
+          { index: "01", title: "Role One", status: "Complete" },
+          { index: "02", title: "Role Two", status: "In Progress" },
+          { index: "03", title: "Role Three", status: "Queued" },
+          { index: "04", title: "Role Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+        ],
+      },
     ],
   },
   info: {
     tag: "INFO",
-    panelNumber: "05",
-    panelTitle: "INFO LOG",
     items: [
-      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
-      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
-      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
-      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
-    ],
-    rows: [
-      { index: "01", title: "General Education", status: "Complete" },
-      { index: "02", title: "Computer Science Core", status: "In Progress" },
-      { index: "03", title: "Elective Track", status: "Queued" },
-      { index: "04", title: "Capstone Prep", status: "Pending" },
-    ],
-    bullets: [
-      "- Replace this text with your own details.",
-      "- Replace this text with your own details.",
-      "- Replace this text with your own details.",
+      {
+        id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3,
+        panelTitle: "EDUCATION LOG",
+        rows: [
+          { index: "01", title: "General Education", status: "Complete" },
+          { index: "02", title: "Computer Science Core", status: "In Progress" },
+          { index: "03", title: "Elective Track", status: "Queued" },
+          { index: "04", title: "Capstone Prep", status: "Pending" },
+        ],
+        bullets: [
+          "- Maintain progress across required classes and supporting work.",
+          "- Track portfolio-ready projects tied to coursework and labs.",
+          "- Keep materials prepared for internships, research, and review.",
+        ],
+      },
+      {
+        id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4,
+        panelTitle: "SKILLS LOG",
+        rows: [
+          { index: "01", title: "JavaScript", status: "Advanced" },
+          { index: "02", title: "React", status: "Intermediate" },
+          { index: "03", title: "UI Design", status: "Intermediate" },
+          { index: "04", title: "Git / GitHub", status: "Beginner" },
+        ],
+        bullets: [
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+        ],
+      },
+      {
+        id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5,
+        panelTitle: "PROJECTS LOG",
+        rows: [
+          { index: "01", title: "Project One", status: "Complete" },
+          { index: "02", title: "Project Two", status: "In Progress" },
+          { index: "03", title: "Project Three", status: "Queued" },
+          { index: "04", title: "Project Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+        ],
+      },
+      {
+        id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2,
+        panelTitle: "EXPERIENCE LOG",
+        rows: [
+          { index: "01", title: "Role One", status: "Complete" },
+          { index: "02", title: "Role Two", status: "In Progress" },
+          { index: "03", title: "Role Three", status: "Queued" },
+          { index: "04", title: "Role Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+        ],
+      },
     ],
   },
 };
@@ -550,31 +750,43 @@ export default function ResumePage({ src, variant = "magic" }) {
             </div>
           ))}
         </div>
-{ITEMS[active] && (
-  <div className="resume-detail-panel" key={ITEMS[active].id}>
-    <div className="resume-detail-top">
-      <div className="resume-detail-top-index">{String(active + 1).padStart(2, "0")}</div>
-      <div className="resume-detail-top-title">{ITEMS[active].panelTitle}</div>
-      <div className="resume-detail-top-progress">7/5</div>
-    </div>
 
-    <div className="resume-detail-list">
-      {ITEMS[active].rows.map((row) => (
-        <div className="resume-detail-row" key={row.index}>
-          <div className="resume-detail-row-index">{row.index}</div>
-          <div className="resume-detail-row-title">{row.title}</div>
-          <div className="resume-detail-status">{row.status}</div>
-        </div>
-      ))}
-    </div>
+        {ITEMS[active] && (
+          <div className="resume-detail-panel" key={ITEMS[active].id}>
+            <div className="resume-detail-top">
+              <div className="resume-detail-top-index">{String(active + 1).padStart(2, "0")}</div>
+              <div className="resume-detail-top-title">{ITEMS[active].panelTitle}</div>
+              <div className="resume-detail-top-progress">7/5</div>
+            </div>
 
-    <div className="resume-detail-bottom">
-      <div className="resume-detail-bottom-title">DETAILS</div>
-      <div className="resume-detail-bullets">
-        {ITEMS[active].bullets.map((b, i) => (
-          <div className="resume-detail-bullet" key={i}>{b}</div>
-        ))}
+            <div className="resume-detail-list">
+              {ITEMS[active].rows.map((row) => (
+                <div className="resume-detail-row" key={row.index}>
+                  <div className="resume-detail-row-index">{row.index}</div>
+                  <div className="resume-detail-row-title">{row.title}</div>
+                  <div className="resume-detail-status">{row.status}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="resume-detail-bottom">
+              <div className="resume-detail-bottom-title">DETAILS</div>
+              <div className="resume-detail-bullets">
+                {ITEMS[active].bullets.map((b, i) => (
+                  <div className="resume-detail-bullet" key={i}>{b}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+      </div>
+
+      <div className="resume-mobile-controls" aria-label="Resume mobile controls">
+        <button className="resume-mobile-btn" type="button" onClick={() => navigate(-1)}>
+          BACK
+        </button>
       </div>
     </div>
-  </div>
-)}
+  );
+}
