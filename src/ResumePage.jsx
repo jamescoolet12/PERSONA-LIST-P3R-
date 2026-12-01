@@ -9,15 +9,18 @@ const VARIANTS = {
         id: "i", badge: "I", title: "Thanatos", subtitle: "Repels most attacks, focuses on Dark skills", rank: 1,
         panelTitle: "How to Fuse?",
         rows: [
-          { index: "01", title: "General Education", status: "Complete" },
-          { index: "02", title: "Computer Science Core", status: "In Progress" },
-          { index: "03", title: "Elective Track", status: "Queued" },
-          { index: "04", title: "Capstone Prep", status: "Pending" },
+          { index: "01", title: "Pisaca (Lvl15)", status: "Death" },
+          { index: "02", title: "Pale Rider (Lvl 23)", status: "Death" },
+          { index: "03", title: "Loa (Lvl 33)", status: "Death" },
+          { index: "04", title: "Samael (Lvl 41)", status: "Death" },
+          { index: "04", title: "Mot (Lvl 58)", status: "Death" },
+          { index: "04", title: "Alice (Lvl 68)", status: "Death" },
         ],
         bullets: [
-          "- Maintain progress across required classes and supporting work.",
-          "- Track portfolio-ready projects tied to coursework and labs.",
-          "- Keep materials prepared for internships, research, and review.",
+          "- Learns Dark Amp (Dark dmg dealth x1.5) at Lvl 79.",
+          "- Learns Enduring Soul (Survive with 100% HP after a mortal blow once per battle) at Lvl 80.",
+          "- Learns Brave Blade (Slash) at Lvl 82.",
+          "- Learns Megidolaon (Almighty) at Lvl 84.",
         ],
       },
       {
@@ -37,7 +40,7 @@ const VARIANTS = {
       },
       {
         id: "iii", badge: "III", title: "Alice", subtitle: "Shadow clearing, multi-target magic skills", rank: 3,
-        panelTitle: "PROJECTS LOG",
+        panelTitle: "How to Fuse?",
         rows: [
           { index: "01", title: "Project One", status: "Complete" },
           { index: "02", title: "Project Two", status: "In Progress" },
@@ -52,7 +55,7 @@ const VARIANTS = {
       },
       {
         id: "iv", badge: "IV", title: "Loki", subtitle: "Learns multi-target magic skills", rank: 4,
-        panelTitle: "EXPERIENCE LOG",
+        panelTitle: "How to Fuse?",
         rows: [
           { index: "01", title: "Role One", status: "Complete" },
           { index: "02", title: "Role Two", status: "In Progress" },
@@ -67,7 +70,7 @@ const VARIANTS = {
       },
        {
         id: "v", badge: "V", title: "Norn", subtitle: "Focuses on Wind attacks & full-party healing", rank: 5,
-        panelTitle: "EXPERIENCE LOG",
+        panelTitle: "How to Fuse?",
         rows: [
           { index: "01", title: "Role One", status: "Complete" },
           { index: "02", title: "Role Two", status: "In Progress" },
