@@ -6,8 +6,8 @@ const VARIANTS = {
     tag: "MAGIC",
     items: [
       {
-        id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3,
-        panelTitle: "EDUCATION LOG",
+        id: "i", badge: "I", title: "Thanatos", subtitle: "Repels most attacks, focuses on Dark skills", rank: 1,
+        panelTitle: "How to Fuse?",
         rows: [
           { index: "01", title: "General Education", status: "Complete" },
           { index: "02", title: "Computer Science Core", status: "In Progress" },
@@ -21,8 +21,8 @@ const VARIANTS = {
         ],
       },
       {
-        id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4,
-        panelTitle: "SKILLS LOG",
+        id: "ii", badge: "II", title: "Lucifer", subtitle: "Has zero weaknesses, single-target magic skills", rank: 2,
+        panelTitle: "How to Fuse?",
         rows: [
           { index: "01", title: "JavaScript", status: "Advanced" },
           { index: "02", title: "React", status: "Intermediate" },
@@ -36,7 +36,7 @@ const VARIANTS = {
         ],
       },
       {
-        id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5,
+        id: "iii", badge: "III", title: "Alice", subtitle: "Shadow clearing, multi-target magic skills", rank: 3,
         panelTitle: "PROJECTS LOG",
         rows: [
           { index: "01", title: "Project One", status: "Complete" },
@@ -51,7 +51,22 @@ const VARIANTS = {
         ],
       },
       {
-        id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2,
+        id: "iv", badge: "IV", title: "Loki", subtitle: "Learns multi-target magic skills", rank: 4,
+        panelTitle: "EXPERIENCE LOG",
+        rows: [
+          { index: "01", title: "Role One", status: "Complete" },
+          { index: "02", title: "Role Two", status: "In Progress" },
+          { index: "03", title: "Role Three", status: "Queued" },
+          { index: "04", title: "Role Four", status: "Pending" },
+        ],
+        bullets: [
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+        ],
+      },
+       {
+        id: "v", badge: "V", title: "Norn", subtitle: "Focuses on Wind attacks & full-party healing", rank: 5,
         panelTitle: "EXPERIENCE LOG",
         rows: [
           { index: "01", title: "Role One", status: "Complete" },
