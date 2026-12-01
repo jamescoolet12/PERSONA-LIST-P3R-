@@ -20,7 +20,7 @@ const VARIANTS = {
       	"- Keep materials prepared for internships, research, and review.",
     ],
  },
-      { id: "ii", badge: "II", title: "Lucifer", subtitle: "No weakness, learns top-tier elemental magic skills", rank: 2,
+      { id: "ii", badge: "II", title: "Lucifer", subtitle: "No weaknesses, learns top-tier elemental skills", rank: 2,
 	panelTitle: "How to Fuse?",
 	
 	 rows: [
@@ -35,7 +35,7 @@ const VARIANTS = {
       	"- Keep materials prepared for internships, research, and review.",
     ],
  },
-      { id: "iii", badge: "III", title: "Alice", subtitle: "Best for clearing shadows, saving time in Tartarus", rank: 3 },
+      { id: "iii", badge: "III", title: "Alice", subtitle: "Clears shadows fast, saves time in Tartarus", rank: 3 },
       { id: "iv", badge: "IV", title: "Norn", subtitle: "Provides support, focuses on Wind skills", rank: 4 },
     ],
   },
@@ -550,43 +550,31 @@ export default function ResumePage({ src, variant = "magic" }) {
             </div>
           ))}
         </div>
+{ITEMS[active] && (
+  <div className="resume-detail-panel" key={ITEMS[active].id}>
+    <div className="resume-detail-top">
+      <div className="resume-detail-top-index">{String(active + 1).padStart(2, "0")}</div>
+      <div className="resume-detail-top-title">{ITEMS[active].panelTitle}</div>
+      <div className="resume-detail-top-progress">7/5</div>
+    </div>
 
-        {active === 0 && (
-          <div className="resume-detail-panel">
-            <div className="resume-detail-top">
-              <div className="resume-detail-top-index">{cfg.panelNumber}</div>
-              <div className="resume-detail-top-title">{cfg.panelTitle}</div>
-              <div className="resume-detail-top-progress">7/5</div>
-            </div>
+    <div className="resume-detail-list">
+      {ITEMS[active].rows.map((row) => (
+        <div className="resume-detail-row" key={row.index}>
+          <div className="resume-detail-row-index">{row.index}</div>
+          <div className="resume-detail-row-title">{row.title}</div>
+          <div className="resume-detail-status">{row.status}</div>
+        </div>
+      ))}
+    </div>
 
-            <div className="resume-detail-list">
-              {cfg.rows.map((row) => (
-                <div className="resume-detail-row" key={row.index}>
-                  <div className="resume-detail-row-index">{row.index}</div>
-                  <div className="resume-detail-row-title">{row.title}</div>
-                  <div className="resume-detail-status">{row.status}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="resume-detail-bottom">
-              <div className="resume-detail-bottom-title">DETAILS</div>
-              <div className="resume-detail-bullets">
-                {cfg.bullets.map((b, i) => (
-                  <div className="resume-detail-bullet" key={i}>{b}</div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-      </div>
-
-      <div className="resume-mobile-controls" aria-label="Resume mobile controls">
-        <button className="resume-mobile-btn" type="button" onClick={() => navigate(-1)}>
-          BACK
-        </button>
+    <div className="resume-detail-bottom">
+      <div className="resume-detail-bottom-title">DETAILS</div>
+      <div className="resume-detail-bullets">
+        {ITEMS[active].bullets.map((b, i) => (
+          <div className="resume-detail-bullet" key={i}>{b}</div>
+        ))}
       </div>
     </div>
-  );
-}
+  </div>
+)}
