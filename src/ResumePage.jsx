@@ -55,7 +55,7 @@ const VARIANTS = {
         rows: [
           { index: "01", title: "Pixie (Lvl 2)", status: "Lovers" },
           { index: "02", title: "Lilim (Lvl 8)", status: "Devil" },
-          { index: "03", title: "Narcissus (Lvl 23), status: "Lovers" },
+          { index: "03", title: "Narcissus (Lvl 23)", status: "Lovers" },
           { index: "04", title: "Titania (Lvl 49)", status: "Lovers" },
         ],
         bullets: [
@@ -800,7 +800,7 @@ export default function ResumePage({ src, variant = "magic" }) {
             <div className="resume-detail-top">
               <div className="resume-detail-top-index">{String(active + 1).padStart(2, "0")}</div>
               <div className="resume-detail-top-title">{ITEMS[active].panelTitle}</div>
-              <div className="resume-detail-top-progress">7/5</div>
+              <div className="resume-detail-top-progress">{String(active + 1).padStart(2, "0")}/{ITEMS.length}</div>
             </div>
 
             <div className="resume-detail-list">
