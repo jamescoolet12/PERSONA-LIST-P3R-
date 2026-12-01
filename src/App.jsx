@@ -8,8 +8,6 @@ import P3Menu from './P3Menu'
 import VideoPage from './VideoPage'
 import ResumePage from './ResumePage'
 import PageTransition from './PageTransition'
-import Socials from './Socials'
-import AboutMe from './AboutMe'
 import './App.css'
 
 
@@ -31,14 +29,20 @@ function AnimatedRoutes() {
         <Route path="/" element={
           <PageTransition><MenuScreen /></PageTransition>
         } />
-        <Route path="/about" element={
-          <PageTransition variant="about"><AboutMe /></PageTransition>
+        <Route path="/magic" element={
+          <PageTransition><ResumePage src={main1} variant="magic" /></PageTransition>
         } />
-        <Route path="/resume" element={
-          <PageTransition><ResumePage src={main2} /></PageTransition>
+        <Route path="/physical" element={
+          <PageTransition><ResumePage src={main2} variant="physical" /></PageTransition>
         } />
-        <Route path="/socials" element={
-          <PageTransition variant="socials"><Socials /></PageTransition>
+        <Route path="/support" element={
+          <PageTransition><ResumePage src={main3} variant="support" /></PageTransition>
+        } />
+        <Route path="/overall" element={
+          <PageTransition><ResumePage src={main2} variant="overall" /></PageTransition>
+        } />
+        <Route path="/info" element={
+          <PageTransition><ResumePage src={main1} variant="info" /></PageTransition>
         } />
       </Routes>
     </AnimatePresence>

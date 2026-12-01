@@ -1,21 +1,124 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const ITEMS = [
-  { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
-  { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
-  { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
-  { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
-];
+// Each page (magic, physical, support, overall, info) has its own text here.
+// Edit the words inside the quotes to change what shows up on that page.
+const VARIANTS = {
+  magic: {
+    tag: "MAGIC",
+    panelNumber: "01",
+    panelTitle: "MAGIC LOG",
+    items: [
+      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
+      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
+      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
+      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
+    ],
+    rows: [
+      { index: "01", title: "General Education", status: "Complete" },
+      { index: "02", title: "Computer Science Core", status: "In Progress" },
+      { index: "03", title: "Elective Track", status: "Queued" },
+      { index: "04", title: "Capstone Prep", status: "Pending" },
+    ],
+    bullets: [
+      "- Maintain progress across required classes and supporting work.",
+      "- Track portfolio-ready projects tied to coursework and labs.",
+      "- Keep materials prepared for internships, research, and review.",
+    ],
+  },
+  physical: {
+    tag: "PHYSICAL",
+    panelNumber: "02",
+    panelTitle: "PHYSICAL LOG",
+    items: [
+      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
+      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
+      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
+      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
+    ],
+    rows: [
+      { index: "01", title: "General Education", status: "Complete" },
+      { index: "02", title: "Computer Science Core", status: "In Progress" },
+      { index: "03", title: "Elective Track", status: "Queued" },
+      { index: "04", title: "Capstone Prep", status: "Pending" },
+    ],
+    bullets: [
+      "- Replace this text with your own details.",
+      "- Replace this text with your own details.",
+      "- Replace this text with your own details.",
+    ],
+  },
+  support: {
+    tag: "SUPPORT",
+    panelNumber: "03",
+    panelTitle: "SUPPORT LOG",
+    items: [
+      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
+      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
+      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
+      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
+    ],
+    rows: [
+      { index: "01", title: "General Education", status: "Complete" },
+      { index: "02", title: "Computer Science Core", status: "In Progress" },
+      { index: "03", title: "Elective Track", status: "Queued" },
+      { index: "04", title: "Capstone Prep", status: "Pending" },
+    ],
+    bullets: [
+      "- Replace this text with your own details.",
+      "- Replace this text with your own details.",
+      "- Replace this text with your own details.",
+    ],
+  },
+  overall: {
+    tag: "OVERALL",
+    panelNumber: "04",
+    panelTitle: "OVERALL LOG",
+    items: [
+      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
+      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
+      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
+      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
+    ],
+    rows: [
+      { index: "01", title: "General Education", status: "Complete" },
+      { index: "02", title: "Computer Science Core", status: "In Progress" },
+      { index: "03", title: "Elective Track", status: "Queued" },
+      { index: "04", title: "Capstone Prep", status: "Pending" },
+    ],
+    bullets: [
+      "- Replace this text with your own details.",
+      "- Replace this text with your own details.",
+      "- Replace this text with your own details.",
+    ],
+  },
+  info: {
+    tag: "INFO",
+    panelNumber: "05",
+    panelTitle: "INFO LOG",
+    items: [
+      { id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3 },
+      { id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4 },
+      { id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5 },
+      { id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2 },
+    ],
+    rows: [
+      { index: "01", title: "General Education", status: "Complete" },
+      { index: "02", title: "Computer Science Core", status: "In Progress" },
+      { index: "03", title: "Elective Track", status: "Queued" },
+      { index: "04", title: "Capstone Prep", status: "Pending" },
+    ],
+    bullets: [
+      "- Replace this text with your own details.",
+      "- Replace this text with your own details.",
+      "- Replace this text with your own details.",
+    ],
+  },
+};
 
-const EDUCATION_ROWS = [
-  { index: "01", title: "General Education", status: "Complete" },
-  { index: "02", title: "Computer Science Core", status: "In Progress" },
-  { index: "03", title: "Elective Track", status: "Queued" },
-  { index: "04", title: "Capstone Prep", status: "Pending" },
-];
-
-export default function ResumePage({ src }) {
+export default function ResumePage({ src, variant = "magic" }) {
+  const cfg = VARIANTS[variant] ?? VARIANTS.magic;
+  const ITEMS = cfg.items;
   const navigate = useNavigate();
   const [active, setActive] = useState(1);
   const [mounted, setMounted] = useState(false);
@@ -35,7 +138,7 @@ export default function ResumePage({ src }) {
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [navigate]);
+  }, [navigate, ITEMS.length]);
 
   return (
     <div id="menu-screen">
@@ -403,7 +506,7 @@ export default function ResumePage({ src }) {
 
       <div className="resume-overlay">
         <div className="resume-stack">
-          <div className={`resume-list-tag${mounted ? " mounted" : ""}`}>LIST</div>
+          <div className={`resume-list-tag${mounted ? " mounted" : ""}`}>{cfg.tag}</div>
           {ITEMS.map((item, index) => (
             <div
               key={item.id}
@@ -438,13 +541,13 @@ export default function ResumePage({ src }) {
         {active === 0 && (
           <div className="resume-detail-panel">
             <div className="resume-detail-top">
-              <div className="resume-detail-top-index">01</div>
-              <div className="resume-detail-top-title">EDUCATION LOG</div>
+              <div className="resume-detail-top-index">{cfg.panelNumber}</div>
+              <div className="resume-detail-top-title">{cfg.panelTitle}</div>
               <div className="resume-detail-top-progress">7/5</div>
             </div>
 
             <div className="resume-detail-list">
-              {EDUCATION_ROWS.map((row) => (
+              {cfg.rows.map((row) => (
                 <div className="resume-detail-row" key={row.index}>
                   <div className="resume-detail-row-index">{row.index}</div>
                   <div className="resume-detail-row-title">{row.title}</div>
@@ -456,9 +559,9 @@ export default function ResumePage({ src }) {
             <div className="resume-detail-bottom">
               <div className="resume-detail-bottom-title">DETAILS</div>
               <div className="resume-detail-bullets">
-                <div className="resume-detail-bullet">- Maintain progress across required classes and supporting work.</div>
-                <div className="resume-detail-bullet">- Track portfolio-ready projects tied to coursework and labs.</div>
-                <div className="resume-detail-bullet">- Keep materials prepared for internships, research, and review.</div>
+                {cfg.bullets.map((b, i) => (
+                  <div className="resume-detail-bullet" key={i}>{b}</div>
+                ))}
               </div>
             </div>
           </div>
