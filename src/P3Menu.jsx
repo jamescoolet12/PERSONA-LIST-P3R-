@@ -216,8 +216,8 @@ export default function P3Menu({ onNavigate }) {
 
       <div className="p3-overlay">
         <div className="p3-name-tag">
-          <span>Elj's</span>
-          <span>persona list</span>
+          <span>Elj's P3R</span>
+          <span>Persona List</span>
         </div>
         <div className="p3-stripe" />
         <div className="p3-stripe2" />
