@@ -31,13 +31,13 @@ function AnimatedRoutes() {
         <Route path="/" element={
           <PageTransition><MenuScreen /></PageTransition>
         } />
-        <Route path="/magic" element={
+        <Route path="/about" element={
           <PageTransition variant="about"><AboutMe /></PageTransition>
         } />
-        <Route path="/physical" element={
+        <Route path="/resume" element={
           <PageTransition><ResumePage src={main2} /></PageTransition>
         } />
-        <Route path="/overall" element={
+        <Route path="/socials" element={
           <PageTransition variant="socials"><Socials /></PageTransition>
         } />
       </Routes>
