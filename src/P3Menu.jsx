@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { playHover, playSelect } from "./sound";
 
 const ITEMS = [
   { id: "magic",   label: "MAGIC",         page: "magic",   fontSize: 80, offsetX: 0,  offsetY: 0,  skew: -6,  skewY: 10  },
@@ -26,6 +27,14 @@ export default function P3Menu({ onNavigate }) {
     setAnimKey(k => k + 1);
   };
 
+  const prevActive = useRef(active);
+  useEffect(() => {
+    if (prevActive.current !== active) {
+      prevActive.current = active;
+      playHover();
+    }
+  }, [active]);
+
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 1000);
     return () => clearTimeout(t);
@@ -35,7 +44,7 @@ export default function P3Menu({ onNavigate }) {
     const onKey = (e) => {
       if (e.key === "ArrowUp")   activate(Math.max(0, active - 1));
       if (e.key === "ArrowDown") activate(Math.min(ITEMS.length - 1, active + 1));
-      if (e.key === "Enter")     onNavigate?.(ITEMS[active].page);
+      if (e.key === "Enter")     { playSelect(); onNavigate?.(ITEMS[active].page); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -216,8 +225,8 @@ export default function P3Menu({ onNavigate }) {
 
       <div className="p3-overlay">
         <div className="p3-name-tag">
-          <span>Elj's P3R</span>
-          <span>Persona List</span>
+          <span>jade's</span>
+          <span>persona</span>
         </div>
         <div className="p3-stripe" />
         <div className="p3-stripe2" />
@@ -241,7 +250,7 @@ export default function P3Menu({ onNavigate }) {
                   marginTop: item.offsetY,
                   transitionDelay: mounted ? `${i * 80}ms` : "0ms",
                 }}
-                onClick={(e) => { e.preventDefault(); onNavigate?.(item.page); }}
+                onClick={(e) => { e.preventDefault(); playSelect(); onNavigate?.(item.page); }}
                 onMouseEnter={() => activate(i)}
                 aria-current={isActive ? "page" : undefined}
               >

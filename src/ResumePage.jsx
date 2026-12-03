@@ -1,112 +1,69 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { playHover, playBack } from "./sound";
 
 const VARIANTS = {
   magic: {
     tag: "MAGIC",
     items: [
       {
-        id: "i", badge: "I", title: "Thanatos", subtitle: "Repels most attacks, focuses on Dark skills", rank: 1,
-        panelTitle: "How to Fuse?",
+        id: "i", badge: "I", title: "EDUCATION", subtitle: "University / Coursework", rank: 3,
+        panelTitle: "EDUCATION LOG",
         rows: [
-          { index: "01", title: "Pisaca (Lvl15)", status: "Death" },
-          { index: "02", title: "Pale Rider (Lvl 23)", status: "Death" },
-          { index: "03", title: "Loa (Lvl 33)", status: "Death" },
-          { index: "04", title: "Samael (Lvl 41)", status: "Death" },
-          { index: "05", title: "Mot (Lvl 58)", status: "Death" },
-          { index: "06", title: "Alice (Lvl 68)", status: "Death" },
+          { index: "01", title: "General Education", status: "Complete" },
+          { index: "02", title: "Computer Science Core", status: "In Progress" },
+          { index: "03", title: "Elective Track", status: "Queued" },
+          { index: "04", title: "Capstone Prep", status: "Pending" },
         ],
         bullets: [
-          "- Learns Dark Amp (Dark dmg dealt x1.5) at Lvl 79.",
-          "- Learns Enduring Soul (Survive with 100% HP after a mortal blow once per battle) at Lvl 80.",
-          "- Learns Brave Blade (Slash) at Lvl 82.",
-          "- Learns Megidolaon (Almighty) at Lvl 84.",
-          "- Possesses Maeigaon (Dark), Ghastly Fear (100% Instakill when inflicted with Fear) and Mamudoon (50% Instakill) upon Fusion.",
-          "- Resists Fire, Ice, Electricity, and Wind",
-          "- Repels Dark",
-          "- Weak to Light",
-          "- Unlocks when the Death Arcana is at Rank 10.",
+          "- Maintain progress across required classes and supporting work.",
+          "- Track portfolio-ready projects tied to coursework and labs.",
+          "- Keep materials prepared for internships, research, and review.",
         ],
       },
       {
-        id: "ii", badge: "II", title: "Lucifer", subtitle: "Has zero weaknesses, single-target magic skills", rank: 2,
-        panelTitle: "How to Fuse?",
+        id: "ii", badge: "II", title: "SKILLS", subtitle: "Frontend / Design / UI", rank: 4,
+        panelTitle: "SKILLS LOG",
         rows: [
-          { index: "01", title: "Samael (Lvl 41)", status: "Death" },
-          { index: "02", title: "Abaddon (Lvl 76)", status: "Devil" },
-          { index: "03", title: "Beelzebub (Lvl 81)", status: "Devil" },
-          { index: "04", title: "Satan (Lvl 82)", status: "Judgement" },
-          { index: "05", title: "Helel (Lvl 88)", status: "Star"},
+          { index: "01", title: "JavaScript", status: "Advanced" },
+          { index: "02", title: "React", status: "Intermediate" },
+          { index: "03", title: "UI Design", status: "Intermediate" },
+          { index: "04", title: "Git / GitHub", status: "Beginner" },
         ],
         bullets: [
-          "- Learns Inferno (Fire) at Lvl 90.",
-          "- Learns Panta Rhei (Wind) at Lvl 92.",
-          "- Learns Diamond Dust (Ice) at Lvl 94.",
-          "- Learns Resist Phys (Slash, Strike, Pierce dmg taken x0.5) at Lvl 96.",
-          "- Possesses Megidolaon (Almighty), Debilitate (Lowers enemy attack, defense, and evasion/hit chance), and Brave Blade upon Fusion.",
-          "- Absorbs Fire and Electricity",
-          "- Repels Dark",
-          "- Unlocks upon completing Elizabeth request #81.",
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
+          "- Replace this text with your own skills details.",
         ],
       },
       {
-        id: "iii", badge: "III", title: "Alice", subtitle: "Shadow clearing, multi-target magic skills", rank: 3,
-        panelTitle: "How to Fuse?",
+        id: "iii", badge: "III", title: "PROJECTS", subtitle: "Featured Work", rank: 5,
+        panelTitle: "PROJECTS LOG",
         rows: [
-          { index: "01", title: "Pixie (Lvl 2)", status: "Lovers" },
-          { index: "02", title: "Lilim (Lvl 8)", status: "Devil" },
-          { index: "03", title: "Narcissus (Lvl 23)", status: "Lovers" },
-          { index: "04", title: "Titania (Lvl 49)", status: "Lovers" },
+          { index: "01", title: "Project One", status: "Complete" },
+          { index: "02", title: "Project Two", status: "In Progress" },
+          { index: "03", title: "Project Three", status: "Queued" },
+          { index: "04", title: "Project Four", status: "Pending" },
         ],
         bullets: [
-          "- Learns Die For Me! (70% Instakill) at Lvl 69.",
-          "- Learns Mudo Boost (Dark instakill affliction rate x1.5) at Lvl 70.",
-          "- Learns Endure Light (100% chance to endure Light instakill) at Lvl 72.",
-          "- Learns Megidolaon (Almighty) at Lvl 74.",
-          "- Possesses Mudoon (50% Instakill), Maeigaon (Dark), and Spirit Drain (20 dmg dealt, restores SP) upon Fusion.",
-          "- Repels Dark",
-          "- Weak to Light",
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
+          "- Replace this text with your own project details.",
         ],
       },
       {
-        id: "iv", badge: "IV", title: "Loki", subtitle: "Learns multi-target magic skills", rank: 4,
-        panelTitle: "How to Fuse?",
+        id: "iv", badge: "IV", title: "EXPERIENCE", subtitle: "Internships / Roles", rank: 2,
+        panelTitle: "EXPERIENCE LOG",
         rows: [
-          { index: "01", title: "Seth + Succubus", status: "Dyad" },
-          { index: "02", title: "White Rider + Gabriel", status: "Dyad" },
-          { index: "03", title: "P3R Fusion Calc", status: "Others" },
+          { index: "01", title: "Role One", status: "Complete" },
+          { index: "02", title: "Role Two", status: "In Progress" },
+          { index: "03", title: "Role Three", status: "Queued" },
+          { index: "04", title: "Role Four", status: "Pending" },
         ],
         bullets: [
-          "- Learns Megidola (Almighty) at Lvl 72.",
-          "- Learns Single-Target Boost (Single-target skill dmg dealt x1.5) at Lvl 73.",
-          "- Learns Soul Shift (5 SP restore to ally when shifting to them) at Lvl 74.",
-          "- Learns Spell Master (SP costs x0.5) at Lvl 76.",
-          "- Learns Trickster (Almighty) at T1. (Theurgy)",
-          "- Possesses Agidyne (Fire), Bufudyne (Ice), Ziodyne (Elec), and Garudyne (Wind) upon Fusion.",
-          "- Nulls Ice",
-          "- Absorbs Wind",
-          "- Resists Dark",
-          "- Weak to Fire",
-        ],
-      },
-       {
-        id: "v", badge: "V", title: "Norn", subtitle: "Focuses on Wind attacks & full-party healing", rank: 5,
-        panelTitle: "How to Fuse?",
-        rows: [
-          { index: "01", title: "Clotho (Lvl 37)", status: "Fortune" },
-          { index: "02", title: "Lachesis (Lvl 44)", status: "Fortune" },
-          { index: "03", title: "Atropos (Lvl 56)", status: "Fortune" },
-        ],
-        bullets: [
-          "- Learns Invigorate 3 (7 SP restore each turn) at Lvl 66.",
-          "- Learns Mediarahan (100% HP restore) at Lvl 68.",
-          "- Learns Soul Link (8 SP restore when receiving Shift) at Lvl 70.",
-          "- Learns Salvation (100% HP restore to party + cures non-special ailments) at Lvl 72.",
-          "- Possesses Magarudyne (Wind), Panta Rhei (Wind), and Wind Amp (Wind dmg dealt x1.5) upon Fusion.",
-          "- Nulls Fire",
-          "- Repels Ice",
-          "- Absorbs Wind",
-          "- Weak to Elec",
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
+          "- Replace this text with your own experience details.",
         ],
       },
     ],
@@ -380,6 +337,19 @@ export default function ResumePage({ src, variant = "magic" }) {
   const [active, setActive] = useState(1);
   const [mounted, setMounted] = useState(false);
 
+  const goBack = () => {
+    playBack();
+    navigate(-1);
+  };
+
+  const prevActive = useRef(active);
+  useEffect(() => {
+    if (prevActive.current !== active) {
+      prevActive.current = active;
+      playHover();
+    }
+  }, [active]);
+
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 80);
     return () => clearTimeout(t);
@@ -389,8 +359,8 @@ export default function ResumePage({ src, variant = "magic" }) {
     const onKey = (e) => {
       if (e.key === "ArrowUp") setActive((i) => Math.max(0, i - 1));
       if (e.key === "ArrowDown") setActive((i) => Math.min(ITEMS.length - 1, i + 1));
-      if (e.key === "ArrowLeft") navigate(-1);
-      if (e.key === "Escape" || e.key === "Backspace") navigate(-1);
+      if (e.key === "ArrowLeft") goBack();
+      if (e.key === "Escape" || e.key === "Backspace") goBack();
     };
 
     window.addEventListener("keydown", onKey);
@@ -800,7 +770,7 @@ export default function ResumePage({ src, variant = "magic" }) {
             <div className="resume-detail-top">
               <div className="resume-detail-top-index">{String(active + 1).padStart(2, "0")}</div>
               <div className="resume-detail-top-title">{ITEMS[active].panelTitle}</div>
-              <div className="resume-detail-top-progress">{String(active + 1).padStart(2, "0")}/{ITEMS.length}</div>
+              <div className="resume-detail-top-progress">7/5</div>
             </div>
 
             <div className="resume-detail-list">
@@ -827,7 +797,7 @@ export default function ResumePage({ src, variant = "magic" }) {
       </div>
 
       <div className="resume-mobile-controls" aria-label="Resume mobile controls">
-        <button className="resume-mobile-btn" type="button" onClick={() => navigate(-1)}>
+        <button className="resume-mobile-btn" type="button" onClick={goBack}>
           BACK
         </button>
       </div>

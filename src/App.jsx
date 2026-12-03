@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import menuVideo from './assets/Mainn.mp4'
@@ -8,8 +9,8 @@ import P3Menu from './P3Menu'
 import VideoPage from './VideoPage'
 import ResumePage from './ResumePage'
 import PageTransition from './PageTransition'
+import { startMusic, playSelect } from './sound'
 import './App.css'
-
 
 function MenuScreen() {
   const navigate = useNavigate()
@@ -49,6 +50,43 @@ function AnimatedRoutes() {
   )
 }
 
+function StartScreen({ onStart }) {
+  useEffect(() => {
+    const go = () => onStart()
+    window.addEventListener('keydown', go)
+    return () => window.removeEventListener('keydown', go)
+  }, [onStart])
+
+  return (
+    <div
+      onClick={onStart}
+      style={{
+        position: 'fixed', inset: 0, zIndex: 9999, background: '#000',
+        color: '#fff', display: 'flex', alignItems: 'center',
+        justifyContent: 'center', cursor: 'pointer',
+        fontFamily: "'Anton', 'Bebas Neue', sans-serif",
+        fontSize: 'clamp(24px, 4vw, 48px)', letterSpacing: '0.12em',
+      }}
+    >
+      CLICK OR PRESS ANY KEY TO START
+    </div>
+  )
+}
+
 export default function App() {
-  return <AnimatedRoutes />
+  const [started, setStarted] = useState(false)
+
+  const handleStart = () => {
+    if (started) return
+    startMusic()
+    playSelect()
+    setStarted(true)
+  }
+
+  return (
+    <>
+      {!started && <StartScreen onStart={handleStart} />}
+      <AnimatedRoutes />
+    </>
+  )
 }
