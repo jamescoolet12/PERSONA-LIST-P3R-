@@ -5,7 +5,7 @@ import backFile from "./assets/Back.wav";
 
 const music = new Audio(musicFile);
 music.loop = true;
-music.volume = 0.35;
+music.volume = 0.20;
 
 export function startMusic() {
   music.play().catch(() => {});
