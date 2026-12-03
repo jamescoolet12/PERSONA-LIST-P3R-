@@ -1,7 +1,7 @@
-import musicFile from "./assets/music.mp3";
-import hoverFile from "./assets/hover.mp3";
-import selectFile from "./assets/select.mp3";
-import backFile from "./assets/back.mp3";
+import musicFile from "./assets/Music.mp3";
+import hoverFile from "./assets/Hover.wav";
+import selectFile from "./assets/Select.wav";
+import backFile from "./assets/Back.wav";
 
 const music = new Audio(musicFile);
 music.loop = true;
