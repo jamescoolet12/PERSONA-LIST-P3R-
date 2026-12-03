@@ -79,7 +79,6 @@ function StartScreen({ onStart }) {
         src={TitleScreen}
         autoPlay
         loop
-        muted
         playsInline
         preload="auto"
         onCanPlayThrough={preloadVideos}
