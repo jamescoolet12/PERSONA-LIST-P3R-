@@ -68,7 +68,7 @@ function StartScreen({ onStart }) {
         fontSize: 'clamp(24px, 4vw, 48px)', letterSpacing: '0.12em',
       }}
     >
-      CLICK OR PRESS ANY KEY TO START
+      CLICK OR PRESS ANY KEY
     </div>
   )
 }
