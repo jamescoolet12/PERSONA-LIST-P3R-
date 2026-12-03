@@ -30,5 +30,6 @@ export function preloadVideos() {
   const conn = navigator.connection;
   if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ""))) return;
 
-  menuLoader.addEventListener(prefetchPageVideos, { once: true });
+  menuLoader.addEventListener("canplaythrough", prefetchPageVideos, { once: true });
+  setTimeout(prefetchPageVideos, 10000);
 }
