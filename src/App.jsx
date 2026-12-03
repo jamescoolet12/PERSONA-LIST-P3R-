@@ -86,7 +86,7 @@ export default function App() {
   return (
     <>
       {!started && <StartScreen onStart={handleStart} />}
-      <AnimatedRoutes />
+      {started && <AnimatedRoutes />}
     </>
   )
 }
