@@ -11,6 +11,7 @@ import VideoPage from './VideoPage'
 import ResumePage from './ResumePage'
 import PageTransition from './PageTransition'
 import { startMusic, playSelect } from './sound'
+import { preloadVideos } from './preload'
 import './App.css'
 
 function MenuScreen() {
@@ -55,21 +56,40 @@ function StartScreen({ onStart }) {
   useEffect(() => {
     const go = () => onStart()
     window.addEventListener('keydown', go)
-    return () => window.removeEventListener('keydown', go)
+    const fallback = setTimeout(preloadVideos, 6000)
+    return () => {
+      window.removeEventListener('keydown', go)
+      clearTimeout(fallback)
+    }
   }, [onStart])
 
   return (
     <div
       onClick={onStart}
       style={{
-        position: 'fixed', inset: 0, zIndex: 9999, background: '#000',
-        color: '#fff', display: 'flex', alignItems: 'center',
-        justifyContent: 'center', cursor: 'pointer',
-        fontFamily: "'Anton', 'Bebas Neue', sans-serif",
-        fontSize: 'clamp(24px, 4vw, 48px)', letterSpacing: '0.12em',
+        position: 'fixed',
+        inset: 0,
+        zIndex: 9999,
+        background: '#000',
+        cursor: 'pointer',
+        overflow: 'hidden',
       }}
     >
-      <video src={TitleScreen} autoPlay loop playsInline />
+      <video
+        src={TitleScreen}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        onCanPlayThrough={preloadVideos}
+        style={{
+          display: 'block',
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+        }}
+      />
     </div>
   )
 }
