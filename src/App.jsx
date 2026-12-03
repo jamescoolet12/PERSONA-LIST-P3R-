@@ -5,6 +5,7 @@ import menuVideo from './assets/Mainn.mp4'
 import main1 from './assets/main1.mp4'
 import main2 from './assets/main2.mp4'
 import main3 from './assets/main3.mp4'
+import TitleScreen from './assets/titlescreen.mp4'
 import P3Menu from './P3Menu'
 import VideoPage from './VideoPage'
 import ResumePage from './ResumePage'
@@ -68,7 +69,7 @@ function StartScreen({ onStart }) {
         fontSize: 'clamp(24px, 4vw, 48px)', letterSpacing: '0.12em',
       }}
     >
-      CLICK OR PRESS ANY KEY
+      <video src={TitleScreen} autoPlay loop playsInline />
     </div>
   )
 }
